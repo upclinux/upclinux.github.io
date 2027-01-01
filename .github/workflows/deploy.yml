@@ -15,7 +15,7 @@ jobs:
 
     steps:
     - name: 签出
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: 使用 Node.JS 24.24.0
       uses: actions/setup-node@v4
