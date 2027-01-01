@@ -28,13 +28,11 @@
 
 ## 基本环境配置
 
-首先，你需要安装 Node.JS 和 Ruby。安装后，将项目下载下来，并且在项目目录下打开终端。接着安装 Bundler 和 Bower
+首先，你需要安装 Node.JS (>= 24.24.0 为宜) 和 Ruby (>= 3.4.1 为宜)。安装后，将项目下载下来，并且在项目目录下打开终端。接着安装 Bundler
 
 ```bash
 # 安装 Bundler
 gem install bundler
-# 全局安装 Bower
-npm install -g bower
 ```
 
 安装期间，如果一直没有任何反馈，请检查网络环境或使用镜像源。
