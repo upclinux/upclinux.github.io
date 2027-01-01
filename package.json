@@ -4,33 +4,38 @@
 	"description": "UPC Linux Club blog Reborn.",
 	"author": "vjudge1",
 	"devDependencies": {
-		"grunt": "*",
-		"grunt-autoprefixer": "*",
-		"grunt-build-control": "*",
-		"grunt-contrib-clean": "*",
-		"grunt-contrib-connect": "*",
-		"grunt-contrib-copy": "*",
-		"grunt-contrib-cssmin": "*",
-		"grunt-contrib-htmlmin": "*",
-		"grunt-contrib-imagemin": "*",
-		"grunt-contrib-uglify": "*",
-		"grunt-contrib-watch": "*",
-		"grunt-critical": "*",
-		"grunt-jekyll": "*",
-		"grunt-sass": "*",
-		"grunt-svgmin": "*",
-		"grunt-uncss": "*",
-		"jit-grunt": "*",
-		"time-grunt": "*"
+		"grunt": "1.6.1",
+		"grunt-autoprefixer": "3.0.4",
+		"grunt-build-control": "0.7.1",
+		"grunt-contrib-clean": "2.0.1",
+		"grunt-contrib-connect": "5.0.1",
+		"grunt-contrib-copy": "1.0.0",
+		"grunt-contrib-cssmin": "5.0.0",
+		"grunt-contrib-htmlmin": "3.1.0",
+		"grunt-contrib-imagemin": "4.0.0",
+		"grunt-contrib-uglify": "5.2.2",
+		"grunt-contrib-watch": "1.1.0",
+		"grunt-jekyll": "1.0.1",
+		"grunt-sass": "4.0.0",
+		"grunt-svgmin": "7.0.0",
+		"jit-grunt": "0.10.0",
+		"time-grunt": "1.4.0"
 	},
 	"engines": {
-		"node": "*"
+		"node": ">=24.24.0"
 	},
 	"dependencies": {
+		"bootstrap-sass": "3.4.3",
 		"patch-package": "^8.0.0",
 		"sass": "^1.89.0"
 	},
 	"scripts": {
 		"postinstall": "patch-package"
+	},
+	"allowScripts": {
+		"@parcel/watcher@2.5.1": true,
+		"gifsicle@4.0.1": true,
+		"jpegtran-bin@4.0.0": true,
+		"optipng-bin@5.1.0": true
 	}
 }
