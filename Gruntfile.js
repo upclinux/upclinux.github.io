@@ -2,6 +2,18 @@
 
 module.exports = function(grunt) {
     var git_user = 'upclinux';
+    var fs = require('fs');
+    var path = require('path');
+    var localGemHome = path.join(__dirname, '.gems');
+    var previewPort = parseInt(process.env.PORT, 10) || 9001;
+    var livereloadPort = parseInt(process.env.LIVERELOAD_PORT, 10) || 35729;
+
+    // Use project-local Ruby gems when they are installed
+    if (fs.existsSync(localGemHome)) {
+        process.env.GEM_HOME = process.env.GEM_HOME || localGemHome;
+        process.env.GEM_PATH = [localGemHome, process.env.GEM_PATH].filter(Boolean).join(path.delimiter);
+        process.env.PATH = [path.join(localGemHome, 'bin'), process.env.PATH].filter(Boolean).join(path.delimiter);
+    }
 
     // Show elapsed time after tasks run
     require('time-grunt')(grunt);
@@ -48,15 +60,15 @@ module.exports = function(grunt) {
         },
         connect: {
             options: {
-                port: 9000,
-                livereload: 35729,
+                port: previewPort,
+                livereload: livereloadPort,
                 // change this to '0.0.0.0' to access the server from outside
                 hostname: 'localhost'
             },
             livereload: {
                 options: {
                     open: {
-                        target: 'http://localhost:9000/<%= app.baseurl %>'
+                        target: 'http://localhost:' + previewPort + '/<%= app.baseurl %>'
                     },
                     base: [
                         '.jekyll',
@@ -68,7 +80,7 @@ module.exports = function(grunt) {
             dist: {
                 options: {
                     open: {
-                        target: 'http://localhost:9000/<%= app.baseurl %>'
+                        target: 'http://localhost:' + previewPort + '/<%= app.baseurl %>'
                     },
                     base: [
                         '<%= app.dist %>',
@@ -96,7 +108,8 @@ module.exports = function(grunt) {
         jekyll: {
             options: {
                 config: '_config.yml,_config.build.yml',
-                src: '<%= app.source %>'
+                src: '<%= app.source %>',
+                bundleExec: true
             },
             dist: {
                 options: {
@@ -153,7 +166,7 @@ module.exports = function(grunt) {
         },
         sass: {
             options: {
-                loadPaths: ['bower_components/bootstrap-sass/assets/stylesheets'],
+                loadPaths: ['node_modules/bootstrap-sass/assets/stylesheets'],
                 implementation: require("sass")
             },
             server: {
@@ -181,16 +194,6 @@ module.exports = function(grunt) {
                 }]
             }
         },
-        uncss: {
-            options: {
-                htmlroot: '<%= app.dist %>/<%= app.baseurl %>',
-                report: 'gzip'
-            },
-            dist: {
-                src: '<%= app.dist %>/<%= app.baseurl %>/**/*.html',
-                dest: '<%= app.dist %>/<%= app.baseurl %>/css/blog.css'
-            }
-        },
         autoprefixer: {
             options: {
                 browsers: ['last 3 versions']
@@ -209,25 +212,6 @@ module.exports = function(grunt) {
                     cwd: '<%= app.dist %>/<%= app.baseurl %>/css',
                     src: '**/*.css',
                     dest: '<%= app.dist %>/<%= app.baseurl %>/css'
-                }]
-            }
-        },
-        critical: {
-            dist: {
-                options: {
-                    base: './',
-                    css: [
-                        '<%= app.dist %>/<%= app.baseurl %>/css/blog.css'
-                    ],
-                    minify: true,
-                    width: 320,
-                    height: 480
-                },
-                files: [{
-                    expand: true,
-                    cwd: '<%= app.dist %>/<%= app.baseurl %>',
-                    src: ['**/*.html'],
-                    dest: '<%= app.dist %>/<%= app.baseurl %>'
                 }]
             }
         },
@@ -331,11 +315,9 @@ module.exports = function(grunt) {
         'imagemin',
         'svgmin',
         'sass:dist',
-        //'uncss',
         'autoprefixer',
         'cssmin',
         'uglify:dist',
-        //'critical',
         'htmlmin'
     ]);
 
